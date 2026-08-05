@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cyber-primary: #00BFFF;
+    --cyber-glow: rgba(0, 191, 255, 0.4);
+    --cyber-dim: rgba(0, 191, 255, 0.15);
+    --cyber-[#00FFFF]: #00FFFF;
+  }
+
+  .theme-matrix {
+    --cyber-primary: #00FF66;
+    --cyber-glow: rgba(0, 255, 102, 0.4);
+    --cyber-dim: rgba(0, 255, 102, 0.15);
+    --cyber-cyan: #66FF99;
+  }
+
+  .theme-red {
+    --cyber-primary: #FF3344;
+    --cyber-glow: rgba(255, 51, 68, 0.4);
+    --cyber-dim: rgba(255, 51, 68, 0.15);
+    --cyber-cyan: #FF6677;
+  }
+
+  body {
+    background-color: #020409;
+    color: #F5F7FA;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Custom Cyber Aesthetics */
+.glass-panel {
+  background: rgba(7, 17, 31, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-glow {
+  background: rgba(7, 17, 31, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--cyber-dim);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.6), inset 0 0 10px var(--cyber-dim);
+}
+
+.cyber-border {
+  border: 1px solid var(--cyber-primary);
+  box-shadow: 0 0 10px var(--cyber-glow);
+}
+
+.text-cyber-glow {
+  text-shadow: 0 0 8px var(--cyber-primary);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #020409;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyber-primary);
+}
