@@ -48,9 +48,31 @@ import { MalwareLab } from './labs/MalwareLab';
 import { CryptographyLab } from './labs/CryptographyLab';
 import { SecurityHeadersLab } from './labs/SecurityHeadersLab';
 
+const rawBase = import.meta.env.BASE_URL || '/';
+const BASE_PATH = rawBase.endsWith('/') && rawBase.length > 1 ? rawBase.slice(0, -1) : (rawBase === '/' ? '' : rawBase);
+
+const normalizePath = (pathname: string): string => {
+  let path = pathname;
+  if (BASE_PATH && path.startsWith(BASE_PATH)) {
+    path = path.slice(BASE_PATH.length);
+  }
+  if (!path || path === '') {
+    path = '/';
+  }
+  if (!path.startsWith('/')) {
+    path = '/' + path;
+  }
+  return path;
+};
+
+const getFullPath = (path: string): string => {
+  const cleanPath = path.startsWith('/') ? path : '/' + path;
+  return BASE_PATH + cleanPath;
+};
+
 export function App() {
   const [currentPath, setCurrentPath] = useState<string>(() => {
-    return window.location.pathname || '/';
+    return normalizePath(window.location.pathname);
   });
 
   const [terminalOpen, setTerminalOpen] = useState(false);
@@ -59,14 +81,16 @@ export function App() {
   const [notificationsOpen, setNotificationsOpen] = useState(false);
 
   const navigateTo = (path: string) => {
-    window.history.pushState({}, '', path);
-    setCurrentPath(path);
+    const normalized = normalizePath(path);
+    const fullPath = getFullPath(normalized);
+    window.history.pushState({}, '', fullPath);
+    setCurrentPath(normalized);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentPath(window.location.pathname || '/');
+      setCurrentPath(normalizePath(window.location.pathname));
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
